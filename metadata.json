@@ -1,0 +1,5 @@
+{
+  "name": "NeuroNest",
+  "description": "Childrens AI learning platform for aged 7–17 Kids and adults, with age-adaptive content and hands-on AI Lab.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"]
+}

@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user role and profile information",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["SelfLearning", "Student", "Teacher", "Parent"],
+          "description": "The primary role of the user"
+        },
+        "subRole": {
+          "type": "string",
+          "enum": ["Kid", "Adult"],
+          "description": "Sub-role for SelfLearning category"
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User's email address"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User's profile photo URL"
+        },
+        "age": {
+          "type": "integer",
+          "description": "User's age"
+        },
+        "grade": {
+          "type": "string",
+          "description": "User's grade or class"
+        },
+        "dob": {
+          "type": "string",
+          "format": "date",
+          "description": "User's date of birth"
+        },
+        "isSubscribed": {
+          "type": "boolean",
+          "description": "Whether the user has a premium subscription"
+        },
+        "language": {
+          "type": "string",
+          "description": "User's preferred app language"
+        },
+        "level": {
+          "type": "integer",
+          "description": "Current learning level"
+        },
+        "points": {
+          "type": "integer",
+          "description": "Total points earned"
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Total stars earned"
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Current daily streak"
+        },
+        "lastActive": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last activity timestamp"
+        },
+        "badges": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of earned badges"
+        },
+        "parentUid": {
+          "type": "string",
+          "description": "Linked parent UID for monitoring"
+        },
+        "dailyMissions": {
+          "type": "array",
+          "items": { "type": "object" },
+          "description": "List of daily missions"
+        },
+        "miniChallenges": {
+          "type": "array",
+          "items": { "type": "object" },
+          "description": "List of mini challenges"
+        },
+        "surpriseProject": {
+          "type": "object",
+          "description": "Active surprise project"
+        },
+        "moodHint": {
+          "type": "string",
+          "description": "AI-generated mood hint"
+        }
+      },
+      "required": ["role", "name", "email"]
+    },
+    "LessonProgress": {
+      "title": "Lesson Progress",
+      "description": "Tracks progress in specific lessons",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string" },
+        "status": { "type": "string", "enum": ["locked", "available", "completed"] },
+        "score": { "type": "integer" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lessonId", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    },
+    "/users/{userId}/lessons/{lessonId}": {
+      "schema": "LessonProgress",
+      "description": "Individual lesson progress"
+    }
+  }
+}
